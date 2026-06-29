@@ -821,42 +821,33 @@ export default function CivicApp() {
             <Dock direction="middle" className="bg-black/80 border border-white/15 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.8),0_0_0_1px_rgba(255,255,255,0.06),inset_0_1px_0_rgba(255,255,255,0.08)] px-3">
               <DockIcon>
                 <Tooltip>
-                  <TooltipTrigger asChild>
-                    <div
-                      role="button"
-                      tabIndex={0}
+                  <TooltipTrigger
                       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                      onKeyDown={(e) => e.key === 'Enter' && window.scrollTo({ top: 0, behavior: 'smooth' })}
-                      className="flex size-12 items-center justify-center rounded-full text-white/60 hover:text-white hover:bg-white/10 transition-all cursor-pointer"
+                      className="flex size-12 items-center justify-center rounded-full text-white/60 hover:text-white hover:bg-white/10 transition-all cursor-pointer bg-transparent border-0 p-0"
                     >
                       <Home size={16} />
-                    </div>
                   </TooltipTrigger>
                   <TooltipContent><p>Home</p></TooltipContent>
                 </Tooltip>
               </DockIcon>
               <DockIcon>
                 <Tooltip>
-                  <TooltipTrigger asChild>
-                    <a
-                      href="#about"
-                      className="flex size-12 items-center justify-center rounded-full text-white/60 hover:text-white hover:bg-white/10 transition-all"
+                  <TooltipTrigger
+                      onClick={() => { const el = document.getElementById('about'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }}
+                      className="flex size-12 items-center justify-center rounded-full text-white/60 hover:text-white hover:bg-white/10 transition-all bg-transparent border-0 p-0 cursor-pointer"
                     >
                       <Info size={16} />
-                    </a>
                   </TooltipTrigger>
                   <TooltipContent><p>About</p></TooltipContent>
                 </Tooltip>
               </DockIcon>
               <DockIcon>
                 <Tooltip>
-                  <TooltipTrigger asChild>
-                    <a
-                      href="#faq"
-                      className="flex size-12 items-center justify-center rounded-full text-white/60 hover:text-white hover:bg-white/10 transition-all"
+                  <TooltipTrigger
+                      onClick={() => { const el = document.getElementById('faq'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }}
+                      className="flex size-12 items-center justify-center rounded-full text-white/60 hover:text-white hover:bg-white/10 transition-all bg-transparent border-0 p-0 cursor-pointer"
                     >
                       <HelpCircle size={16} />
-                    </a>
                   </TooltipTrigger>
                   <TooltipContent><p>FAQ</p></TooltipContent>
                 </Tooltip>
@@ -864,16 +855,11 @@ export default function CivicApp() {
               <Separator orientation="vertical" className="h-8 bg-white/10" />
               <DockIcon>
                 <Tooltip>
-                  <TooltipTrigger asChild>
-                    <div
-                      role="button"
-                      tabIndex={0}
+                  <TooltipTrigger
                       onClick={() => setCurrentView("login")}
-                      onKeyDown={(e) => e.key === 'Enter' && setCurrentView("login")}
-                      className="flex size-12 items-center justify-center rounded-full bg-white text-black hover:bg-white/90 hover:scale-110 transition-all font-bold text-xs cursor-pointer"
+                      className="flex size-12 items-center justify-center rounded-full bg-white text-black hover:bg-white/90 hover:scale-110 transition-all font-bold text-xs cursor-pointer border-0 p-0"
                     >
                       <Lock size={14} />
-                    </div>
                   </TooltipTrigger>
                   <TooltipContent><p>Sign In</p></TooltipContent>
                 </Tooltip>
